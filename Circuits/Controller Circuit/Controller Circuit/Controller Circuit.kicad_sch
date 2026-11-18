@@ -4495,6 +4495,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 43.18) (xy 106.68 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea6d5a58-8804-4c4f-9b81-09b84f41e7db")
+	)
+	(wire
+		(pts
 			(xy 86.36 101.6) (xy 93.98 101.6)
 		)
 		(stroke
@@ -4612,6 +4622,16 @@
 			(justify left bottom)
 		)
 		(uuid "40748056-5cec-4d7e-99fc-1a3918798c1a")
+	)
+	(label "VOUT +"
+		(at 106.68 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47bc4a8b-a410-481d-ae79-0a73d96ba021")
 	)
 	(label "JoyVRX"
 		(at 87.63 96.52 0)
@@ -4782,16 +4802,6 @@
 			(justify left bottom)
 		)
 		(uuid "9f101a7a-9ba3-4663-99dd-30433e7d3357")
-	)
-	(label "VOUT +"
-		(at 92.71 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ae90bec6-ef69-4da9-ac6a-bac90f219e59")
 	)
 	(label "3.3v"
 		(at 250.19 30.48 0)
@@ -5475,7 +5485,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2aa77709-f816-4d66-bcd5-f88d3d7e37e9")
 		(property "Reference" "U3"
 			(at 106.68 24.13 0)
@@ -5859,7 +5868,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 106.68 38.1 0)
+		(at 92.71 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5870,7 +5879,7 @@
 		(fields_autoplaced yes)
 		(uuid "470feccd-a591-4870-9ac6-044bee961b0b")
 		(property "Reference" "#PWR07"
-			(at 106.68 44.45 0)
+			(at 92.71 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5881,7 +5890,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 106.68 43.18 0)
+			(at 92.71 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5891,7 +5900,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 106.68 38.1 0)
+			(at 92.71 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5902,7 +5911,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 38.1 0)
+			(at 92.71 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5913,7 +5922,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 106.68 38.1 0)
+			(at 92.71 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
