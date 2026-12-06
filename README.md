@@ -55,10 +55,10 @@ The goal of this project is to build an RC Car and controller using a microcontr
 |D13|	nRF24l01 SCK|
 |D12|	nRF24l01 MISO|
 |D11|	nRF24l01 MOSI|
-|D10|	Right Motor INPUT 1|
-|D9|	Right Motor INPUT 2|
-|D8|	nRF24l01 CSN|
-|D7|	nRF24l01 CE|
+|D8|	Right Motor INPUT 1|
+|D7|	Right Motor INPUT 2|
+|D10|	nRF24l01 CSN|
+|D9|	nRF24l01 CE|
 |D6|	Servo Instructions|
 |D5|	Right Motor PWM Speed|
 |D4|	IR Sensor INPUT|
