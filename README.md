@@ -6,12 +6,8 @@ The goal of this project is to build an RC Car and controller using a microcontr
   - Make a PCB
   - Apply our learning of circuits
   - Practice documentation
-  - practice using git
+  - Practice using git
   - Create a controller that can be used in all future projects
-  - Create friendship
-  - Will Simmons needs to lock in
-  - Will are you even seeing this
-  - Will we need you to do the math
 
 ## What is needed
 
