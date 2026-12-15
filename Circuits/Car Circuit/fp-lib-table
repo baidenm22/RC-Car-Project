@@ -2,4 +2,6 @@
 	(version 7)
 	(lib (name "Arduino_MountingHole") (type "KiCad") (uri "${KIPRJMOD}/Arduino_MountingHole.pretty") (options "") (descr ""))
 	(lib (name "CarParts") (type "KiCad") (uri "C:/Users/aiden/OneDrive/Documents/RC-Car-Project/Circuits/Custom Parts.pretty/CarParts.pretty") (options "") (descr ""))
+	(lib (name "Custom Parts") (type "KiCad") (uri "C:/Users/aiden/OneDrive/Documents/RC-Car-Project/Circuits/Custom Parts.pretty") (options "") (descr ""))
+	(lib (name "Custom Parts") (type "KiCad") (uri "C:/Users/aiden/OneDrive/Documents/RC-Car-Project/Circuits/Custom Parts.pretty") (options "") (descr ""))
 )

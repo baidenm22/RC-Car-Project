@@ -52,6 +52,11 @@ struct packet {
   //total: 10 bytes, so 22 bytes avliable to send
 } data;
 
+struct stats {
+  float voltage;
+  float current;
+} tele;
+
 
 
 
@@ -93,6 +98,7 @@ void setChannel() {
       delay(500);
       if(radio.write(&selectedAddress, sizeof(selectedAddress))){
         radio.openWritingPipe(address[selectedAddress]);
+        radio.openReadingPipe(1,address[selectedAddress]);
         selectedChannel = true;
       } else {
         display.setCursor(62,8);
@@ -125,6 +131,9 @@ void setup() {
     display.print("Failed to start Radio");
   }
   delay(1000);
+  radio.setAutoAck(true);
+  radio.enableDynamicPayloads();
+  radio.enableAckPayload();
   radio.openWritingPipe(address[selectedAddress]);
   radio.setPALevel(RF24_PA_MIN);
   radio.stopListening();
@@ -135,6 +144,10 @@ void setup() {
 void controlsDisplay() {
   //Print Screen
   display.print(id);
+  display.setCursor(40,0);
+  display.print(tele.voltage);
+  display.setCursor(72,0);
+  display.print(tele.current);
   display.setCursor(SCREEN_WIDTH-8,0);
   display.print(selectedAddress);
 
@@ -250,13 +263,24 @@ void loop() {
   
   controlsDisplay();
 
+
   if(data.button1 && data.joystickButton)
   {
     flappybird();
   }
   
-  if(!radio.writeFast(&data, sizeof(data)))
+  bool success = radio.writeFast(&data, sizeof(data));
+  if(success)
   {
+    if(radio.available())
+    {
+      radio.read(&tele,sizeof(tele));
+    }
+  } else {
     lostConnection = true;
+  }
+  if(lostConnection = true && data.button1 == 1)
+  {
+    setChannel();
   }
 }

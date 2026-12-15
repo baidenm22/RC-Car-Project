@@ -1,6 +1,7 @@
 #include <RF24.h>
 #include <RF24_config.h>
 #include <nRF24L01.h>
+#include <Servo.h>
 #define CE_PIN 9
 #define CSN_PIN 10
 RF24 radio(CE_PIN, CSN_PIN);
@@ -8,13 +9,22 @@ const byte address[6][6] = {"00001","00002","00003","00004","00005","00006"};
 uint8_t selectedAddress = 0;
 const unsigned long RADIO_TIMEOUT_MS = 250;
 unsigned long lastPacketMs = 0;
+Servo turnServo;
 
 
-uint8_t motor1R = 8;
-uint8_t motor1L = 7;
-uint8_t motor2R = 2;
-uint8_t motor2L = 3;
+uint8_t motor1R = 7;
+uint8_t motor1L = 6;
+uint8_t motor2R = 5;
+uint8_t motor2L = 4;
+uint8_t servoPin = 3;
+uint8_t irSensor = 8;
+uint8_t voltagePin = 7;
+uint8_t currentPin = 6;
 
+uint8_t range = 0;
+uint8_t angle = 0;
+uint8_t targetAngle = 90;
+uint8_t speed = 125;
 
 
 /*
@@ -43,6 +53,10 @@ struct packet {
   //total: 10 bytes, so 22 bytes avliable to send
 } data;
 
+struct stats {
+  float voltage;
+  float current;
+} tele;
 
 void setChannel(){
   bool selectedChannel = false;
@@ -57,7 +71,9 @@ void setChannel(){
       Serial.println(buffer);
       if(selectedAddress < 6)
       {
+        radio.stopListening();
         radio.openReadingPipe(1, address[selectedAddress]);
+        radio.startListening();
         selectedChannel = true;
       }
     }
@@ -84,6 +100,10 @@ void setup() {
   }
   radio.openReadingPipe(1, address[selectedAddress]);
   radio.setPALevel(RF24_PA_MIN);
+  radio.setAutoAck(true);
+  radio.enableDynamicPayloads();
+  radio.enableAckPayload();
+
   radio.startListening();
   setChannel();
   
@@ -91,6 +111,8 @@ void setup() {
   pinMode(motor1L,OUTPUT);
   pinMode(motor2R,OUTPUT);
   pinMode(motor2L,OUTPUT);
+  pinMode(irSensor, INPUT);
+  turnServo.attach(servoPin);
 }
 
 void loop() {
@@ -99,14 +121,30 @@ void loop() {
   {
     //char text[32] = "";
     radio.read(&data, sizeof(data));
-    Serial.println(data.joystickX);
     lastPacketMs = millis();
+
+    tele.voltage = (analogRead(voltagePin)/ 1023.0) * 5 * 2;
+    tele.current = (analogRead(currentPin)/ 1023.0) * 5 / 10.0;
+    radio.writeAckPayload(1,&tele,sizeof(tele));
+    
+    range = map(data.joystickX,0,4095,0,6);
+    if(range <= 1)
+    {
+      targetAngle = map(data.joystickX,0,4095,0,165); 
+
+    } else if(range >= 2 && range <= 4)
+    {
+      targetAngle = 90;
+    } else
+    {
+      targetAngle = map(data.joystickX,0,4095,0,165); 
+    }
     if (data.button2 == 1)
     {
       digitalWrite(motor1R,LOW);
-      digitalWrite(motor1L,HIGH);
-      // digitalWrite(motor2R,LOW);
-      // digitalWrite(motor2L,HIGH);
+      analogWrite(motor1L,speed);
+      analogWrite(motor2R,speed);
+      digitalWrite(motor2L,HIGH);
 
     } if (data.button1 == 1)
     {
@@ -122,10 +160,19 @@ void loop() {
     {
       digitalWrite(motor1R,HIGH);
       digitalWrite(motor1L,LOW);
-      // digitalWrite(motor2R,HIGH);
-      // digitalWrite(motor2L,LOW);
+      digitalWrite(motor2R,HIGH);
+      digitalWrite(motor2L,LOW);
     }
   }
+  if(targetAngle > angle)
+  {
+    angle += 1;
+  } else if(targetAngle < angle)
+  {
+    angle -= 1;
+  }
+  turnServo.write(angle);
+  Serial.println(digitalRead(irSensor));
   if(millis() - lastPacketMs >= RADIO_TIMEOUT_MS)
     {
       stopMotors();

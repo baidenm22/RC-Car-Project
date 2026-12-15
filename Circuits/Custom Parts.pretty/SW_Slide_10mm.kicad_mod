@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2.54 0)
 		(layer "F.SilkS")
-		(uuid "aac3f49a-fe80-4fc6-9251-b19f7afc7378")
+		(uuid "8a6acf67-9083-4c80-8b8b-0f20167ede38")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "SW_Slide_10mm"
 		(at 0 3.81 0)
 		(layer "F.Fab")
-		(uuid "8c7c87e8-6a74-4c75-a11a-2d5e0c4e822d")
+		(uuid "c73b03b1-30ee-47a6-abd3-d5d0b72d15bd")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6caa3f41-fd20-4396-b9c6-e40aa0be1a58")
+		(uuid "7459c170-56b5-4250-ab38-a983bada4721")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ff2fca16-3b43-4548-be30-034fb2a25558")
+		(uuid "d72214b2-c4c0-4c0c-9414-e35835ad987a")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -64,7 +64,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "6602d1ab-6752-435f-9889-381310d35a56")
+		(uuid "3a7c1a60-7e9e-4d85-872b-f9809b8244a4")
 	)
 	(fp_rect
 		(start -7 -4)
@@ -75,7 +75,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "faaa338d-9295-4312-b2bc-4e95c5e5393b")
+		(uuid "3bb86c26-5e39-4e50-87c9-ffe6c19a0008")
 	)
 	(fp_rect
 		(start -6.5 -3.5)
@@ -86,12 +86,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "5133ac97-14a2-4a6d-b496-e886e4b48b56")
+		(uuid "a3b8ae4a-4141-4087-bb02-f69ab3c4e562")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 2.54 0)
 		(layer "F.Fab")
-		(uuid "e48804ce-d7bf-4462-9c7a-a8ec3b20bcad")
+		(uuid "2a74446f-a113-4380-a932-d2222f4faab0")
 		(effects
 			(font
 				(size 1 1)
@@ -101,27 +101,27 @@
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
-		(size 2 2)
-		(drill 1.5)
+		(size 2.5 2.5)
+		(drill 2)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "e485eb38-a54e-4ec9-bb16-991bd199647b")
+		(uuid "5b1fa017-7cf9-4fe0-8f06-50ce488a043d")
 	)
 	(pad "2" thru_hole circle
-		(at -5 0)
-		(size 2 2)
-		(drill 1.5)
+		(at -4.5 0)
+		(size 2.5 2.5)
+		(drill 2)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b024736a-8583-4f35-adb1-4115ccbd09fd")
+		(uuid "6d34f0eb-41df-4cb6-b32c-5aeb0305d11e")
 	)
 	(pad "3" thru_hole circle
-		(at 5 0)
-		(size 2 2)
-		(drill 1.5)
+		(at 4.5 0)
+		(size 2.5 2.5)
+		(drill 2)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "899ae1a7-7178-466e-ade6-922833e930fe")
+		(uuid "c9fdb6c2-1b2b-486f-a8e0-0f08ad3770c9")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm.step"
